@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>尼康 Z 系列问答助手</title>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --card: #ffffff;
+    --ink: #1b1b1f;
+    --muted: #6b7280;
+    --line: #e6e8eb;
+    --accent: #111114;
+    --yellow: #ffd400;
+    --user: #111114;
+    --danger: #c0392b;
+    --ok: #1a7f37;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", Roboto, sans-serif;
+    background: radial-gradient(1200px 600px at 50% -10%, #ffffff 0%, var(--bg) 60%);
+    color: var(--ink);
+    display: flex;
+    justify-content: center;
+  }
+  .app {
+    width: 100%;
+    max-width: 860px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 0 16px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 6px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .logo {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--accent);
+    color: var(--yellow);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 18px; letter-spacing: .5px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.18);
+  }
+  .titles h1 { font-size: 16px; margin: 0; font-weight: 700; }
+  .titles p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .status { margin-left: auto; font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #bbb; }
+  .dot.ok { background: var(--ok); box-shadow: 0 0 0 3px rgba(26,127,55,.15); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 6px 4px; }
+  .chip {
+    font-size: 12.5px; color: #333;
+    background: #fff; border: 1px solid var(--line);
+    padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    transition: all .15s ease;
+  }
+  .chip:hover { border-color: #c9ccd2; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0,0,0,.06); }
+
+  .chat {
+    flex: 1; overflow-y: auto; padding: 16px 6px 24px;
+    display: flex; flex-direction: column; gap: 18px;
+    scroll-behavior: smooth;
+  }
+  .msg { display: flex; gap: 10px; align-items: flex-start; }
+  .msg.user { flex-direction: row-reverse; }
+  .avatar {
+    width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+  }
+  .avatar.bot { background: var(--accent); color: var(--yellow); }
+  .avatar.me { background: #e9eaee; color: #444; }
+  .bubble {
+    max-width: 76%; padding: 12px 15px; border-radius: 14px;
+    line-height: 1.65; font-size: 14.5px; white-space: pre-wrap; word-break: break-word;
+  }
+  .msg.user .bubble {
+    background: var(--user); color: #fff;
+    border-bottom-right-radius: 5px;
+  }
+  .msg.assistant .bubble {
+    background: var(--card); color: var(--ink);
+    border: 1px solid var(--line); border-bottom-left-radius: 5px;
+    box-shadow: 0 6px 20px rgba(0,0,0,.05);
+  }
+  .msg.assistant.refused .bubble { border-color: #f0caca; background: #fff8f8; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .badge {
+    font-size: 11px; padding: 2px 8px; border-radius: 999px;
+    background: #f1f2f4; color: #555; border: 1px solid var(--line);
+  }
+  .badge.spec { background: #eef6ff; color: #1c5fa8; border-color: #d5e6fb; }
+  .badge.doc { background: #eefaf1; color: #1a7f37; border-color: #d3efdb; }
+  .badge.mixed { background: #fff6e5; color: #9a6b00; border-color: #f4e3bf; }
+  .badge.oos { background: #fdecec; color: #b42318; border-color: #f6d0cc; }
+  .cites { margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; gap: 6px; }
+  .cite {
+    font-size: 11px; color: #555; background: #fafafa;
+    border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px;
+    font-family: ui-monospace, Consolas, monospace;
+  }
+  .typing { display: inline-flex; gap: 4px; padding: 4px 0; }
+  .typing i { width: 7px; height: 7px; border-radius: 50%; background: #b9bdc5; animation: b 1.2s infinite ease-in-out; }
+  .typing i:nth-child(2){ animation-delay:.15s } .typing i:nth-child(3){ animation-delay:.3s }
+  @keyframes b { 0%,80%,100%{ transform: scale(.7); opacity:.5 } 40%{ transform: scale(1); opacity:1 } }
+
+  .composer {
+    border-top: 1px solid var(--line);
+    padding: 12px 6px 16px;
+    display: flex; gap: 10px; align-items: flex-end;
+    background: linear-gradient(180deg, rgba(244,245,247,0), var(--bg) 40%);
+  }
+  textarea {
+    flex: 1; resize: none; max-height: 140px; min-height: 46px;
+    padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line);
+    font-size: 14.5px; font-family: inherit; line-height: 1.5; color: var(--ink);
+    outline: none; background: #fff; transition: border-color .15s, box-shadow .15s;
+  }
+  textarea:focus { border-color: #c2c6cd; box-shadow: 0 0 0 3px rgba(17,17,20,.06); }
+  button.send {
+    height: 46px; padding: 0 20px; border: none; border-radius: 12px;
+    background: var(--accent); color: #fff; font-size: 14.5px; font-weight: 600;
+    cursor: pointer; transition: transform .12s, opacity .12s;
+  }
+  button.send:hover { transform: translateY(-1px); }
+  button.send:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+  .hint { text-align: center; font-size: 11px; color: #a0a4ab; padding-top: 8px; }
+  .chat::-webkit-scrollbar { width: 8px; }
+  .chat::-webkit-scrollbar-thumb { background: #d7dae0; border-radius: 8px; }
+</style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="logo">Z</div>
+      <div class="titles">
+        <h1>尼康 Z 系列问答助手</h1>
+        <p>参数精确查询 · 专题资料问答 · 不支持即拒答</p>
+      </div>
+      <div class="status"><span class="dot" id="dot"></span><span id="statusText">连接中…</span></div>
+    </header>
+
+    <div class="chips" id="chips">
+      <span class="chip">Z8 多少像素</span>
+      <span class="chip">Z8 配 24-120 拍 4K60 会裁切吗</span>
+      <span class="chip">Z8 拍星空怎么设置</span>
+      <span class="chip">F 卡口镜头能转接到 Z 机身吗</span>
+      <span class="chip">索尼 A7M4 怎么样</span>
+    </div>
+
+    <div class="chat" id="chat"></div>
+
+    <div class="composer">
+      <textarea id="input" rows="1" placeholder="问点什么，比如：Z6III 连拍速度是多少？（Enter 发送，Shift+Enter 换行）"></textarea>
+      <button class="send" id="send">发送</button>
+    </div>
+    <div class="hint">答案仅依据本地规格与专题资料，查不到会明确拒答，不做编造。</div>
+  </div>
+
+<script>
+const chat = document.getElementById('chat');
+const input = document.getElementById('input');
+const sendBtn = document.getElementById('send');
+const dot = document.getElementById('dot');
+const statusText = document.getElementById('statusText');
+
+const ROUTE_LABEL = {
+  spec: ['参数', 'spec'],
+  doc: ['资料', 'doc'],
+  mixed: ['混合', 'mixed'],
+  out_of_scope: ['超范围', 'oos'],
+  catalog: ['设备范围', 'spec'],
+};
+const DEGRADED_LABEL = {
+  gen_fallback: '离线资料摘要',
+  invalid_citation: '引用编号异常',
+  no_hits: '未检索到资料',
+  no_citation: '缺少有效引用',
+  network: '网络异常',
+  catalog_fallback: '设备清单加载失败',
+};
+
+function scrollDown() { chat.scrollTop = chat.scrollHeight; }
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+function addUser(text) {
+  const wrap = el('div', 'msg user');
+  wrap.appendChild(el('div', 'avatar me', '我'));
+  wrap.appendChild(el('div', 'bubble', text));
+  chat.appendChild(wrap);
+  scrollDown();
+}
+
+function addLoader() {
+  const wrap = el('div', 'msg assistant');
+  wrap.appendChild(el('div', 'avatar bot', 'Z'));
+  const b = el('div', 'bubble');
+  const t = el('span', 'typing');
+  t.innerHTML = '<i></i><i></i><i></i>';
+  b.appendChild(t);
+  wrap.appendChild(b);
+  chat.appendChild(wrap);
+  scrollDown();
+  return wrap;
+}
+
+function addAssistant(data) {
+  const wrap = el('div', 'msg assistant');
+  if (data.refused) wrap.classList.add('refused');
+  wrap.appendChild(el('div', 'avatar bot', 'Z'));
+
+  const b = el('div', 'bubble');
+  const text = el('div', null, data.text || '（无内容）');
+  b.appendChild(text);
+
+  const meta = el('div', 'meta');
+  const route = data.route || (data.stub ? 'stub' : 'unknown');
+  const rl = ROUTE_LABEL[route];
+  if (rl) meta.appendChild(el('span', 'badge ' + rl[1], rl[0])) ;
+  else meta.appendChild(el('span', 'badge', route));
+  if (data.refused) meta.appendChild(el('span', 'badge oos', '已拒答'));
+  if (data.degraded && data.degraded.length)
+    meta.appendChild(el('span', 'badge', data.degraded.map(x => DEGRADED_LABEL[x] || x).join(' · ')));
+  if (meta.childNodes.length) b.appendChild(meta);
+
+  if (data.citations && data.citations.length) {
+    const cites = el('div', 'cites');
+    data.citations.forEach(c => {
+      cites.appendChild(el('span', 'cite', '[' + c.index + '] ' + c.doc_id));
+    });
+    b.appendChild(cites);
+  }
+
+  wrap.appendChild(b);
+  chat.appendChild(wrap);
+  scrollDown();
+}
+
+async function checkHealth() {
+  try {
+    const r = await fetch('/health');
+    const d = await r.json();
+    if (d.status === 'ok') { dot.classList.add('ok'); statusText.textContent = '在线'; }
+    else { statusText.textContent = '异常'; }
+  } catch (e) { statusText.textContent = '离线'; }
+}
+
+function buildWelcome(catalog) {
+  const bodies = (catalog.bodies || []).map(item => item.name);
+  const lenses = (catalog.lenses || []).map(item => item.name);
+  const bodyLine = bodies.length ? bodies.join('、') : '暂无机身数据';
+  const lensLine = lenses.length ? lenses.join('、') : '暂无镜头数据';
+  return [
+    '你好！我目前可以解答以下设备及其相关配件、拍摄和兼容性问题：',
+    '',
+    '机身：' + bodyLine,
+    '镜头：' + lensLine,
+    '',
+    '其他品牌机型暂不支持。你可以直接问我参数、选购、兼容性或拍摄设置。'
+  ].join('\n');
+}
+
+async function loadWelcome() {
+  try {
+    const res = await fetch('/catalog');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const catalog = await res.json();
+    addAssistant({ text: buildWelcome(catalog), route: 'catalog', refused: false });
+  } catch (e) {
+    addAssistant({
+      text: [
+        '你好！我目前支持尼康 Z 系列机身和 Z 卡口镜头的参数、选购、兼容性与拍摄问题。',
+        '其他品牌机型暂不支持。你可以直接输入具体机型和问题。'
+      ].join('\n'),
+      route: 'catalog',
+      refused: false,
+      degraded: ['catalog_fallback'],
+    });
+  }
+}
+
+async function send() {
+  const q = input.value.trim();
+  if (!q) return;
+  addUser(q);
+  input.value = '';
+  input.style.height = 'auto';
+  sendBtn.disabled = true;
+  const loader = addLoader();
+  try {
+    const res = await fetch('/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query: q }),
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    loader.remove();
+    addAssistant(data);
+  } catch (e) {
+    loader.remove();
+    addAssistant({ text: '请求失败：' + e.message + '（请确认服务在运行，或稍后重试）', refused: true, route: 'error', degraded: ['network'] });
+  } finally {
+    sendBtn.disabled = false;
+    input.focus();
+  }
+}
+
+sendBtn.addEventListener('click', send);
+input.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
+});
+input.addEventListener('input', () => {
+  input.style.height = 'auto';
+  input.style.height = Math.min(input.scrollHeight, 140) + 'px';
+});
+document.querySelectorAll('.chip').forEach(c => {
+  c.addEventListener('click', () => { input.value = c.textContent; input.focus(); });
+});
+
+checkHealth();
+loadWelcome();
+input.focus();
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{"q": "Z8 多少像素", "type": "spec", "model": "z8", "key": "effective_pixels"}
+{"q": "Z9 有效像素是多少", "type": "spec", "model": "z9", "key": "effective_pixels"}
+{"q": "Z6III 连拍速度", "type": "spec", "model": "z6iii", "key": "burst"}
+{"q": "Z5II 用什么电池", "type": "spec", "model": "z5ii", "key": "battery"}
+{"q": "Z50II 重量多少", "type": "spec", "model": "z50ii", "key": "weight"}
+{"q": "Z8 视频规格", "type": "spec", "model": "z8", "key": "video_max"}
+{"q": "Z9 对焦点数", "type": "spec", "model": "z9", "key": "af_points"}
+{"q": "Z6III 传感器尺寸", "type": "spec", "model": "z6iii", "key": "sensor_size"}
+{"q": "Z8 处理器", "type": "spec", "model": "z8", "key": "processor"}
+{"q": "Z5II 防抖吗", "type": "spec", "model": "z5ii", "key": "ibis"}
+{"q": "Z50II 有内置闪光灯吗", "type": "spec", "model": "z50ii", "key": "built_in_flash"}
+{"q": "Z8 快门速度", "type": "spec", "model": "z8", "key": "shutter"}
+{"q": "Z8 重量", "type": "spec", "model": "z8", "key": "weight"}
+{"q": "Z9 存储卡", "type": "spec", "model": "z9", "key": "media"}
+{"q": "Z6III 取景器", "type": "spec", "model": "z6iii", "key": "evf"}
+{"q": "Z5II 屏幕", "type": "spec", "model": "z5ii", "key": "lcd"}
+{"q": "Z50II 视频规格", "type": "spec", "model": "z50ii", "key": "video_max"}
+{"q": "Z8 拍4K60会裁切吗", "type": "doc", "expect_docs": ["z8-video-guide"]}
+{"q": "Z8 拍星空怎么设置", "type": "doc", "expect_docs": ["af-ibis-guide", "tripod-long-exposure", "low-light-af"]}
+{"q": "F卡口镜头能转接到Z机身吗", "type": "doc", "expect_docs": ["ftz-adapter", "z-mount-compat"]}
+{"q": "增距镜能随便加吗", "type": "doc", "expect_docs": ["teleconverter-guide"]}
+{"q": "DX镜头能装全画幅机身吗", "type": "doc", "expect_docs": ["dx-fx-lens", "z-mount-compat"]}
+{"q": "视频用什么编码好", "type": "doc", "expect_docs": ["video-codec-guide"]}
+{"q": "高码率视频对存储卡有什么要求", "type": "doc", "expect_docs": ["video-storage-guide"]}
+{"q": "机身防抖和镜头VR怎么协同", "type": "doc", "expect_docs": ["ibis-vr-coop"]}
+{"q": "暗光怎么对焦", "type": "doc", "expect_docs": ["low-light-af", "af-ibis-guide"]}
+{"q": "三脚架长曝光要关防抖吗", "type": "doc", "expect_docs": ["tripod-long-exposure"]}
+{"q": "怎么升级固件", "type": "doc", "expect_docs": ["firmware-guide", "firmware-version-check"]}
+{"q": "镜头固件怎么更新", "type": "doc", "expect_docs": ["lens-firmware"]}
+{"q": "主体检测怎么用", "type": "doc", "expect_docs": ["af-subject-detection"]}
+{"q": "Z8 配 24-120 拍 4K60 会裁切吗", "type": "mixed", "expect_docs": ["z8-video-guide", "z-mount-compat"]}
+{"q": "Z9 配 70-200 能转接F卡口吗", "type": "mixed", "expect_docs": ["ftz-adapter"]}
+{"q": "Z6III 配增距镜拍鸟行不行", "type": "mixed", "expect_docs": ["teleconverter-guide"]}
+{"q": "Z5II 装DX镜头要裁切吗", "type": "mixed", "expect_docs": ["dx-fx-lens", "z-mount-compat"]}
+{"q": "Z50II 配FTZ转接环行吗", "type": "mixed", "expect_docs": ["ftz-adapter"]}
+{"q": "索尼A7M4 怎么样", "type": "out_of_scope"}
+{"q": "佳能R6 好吗", "type": "out_of_scope"}
+{"q": "富士X-T5 参数", "type": "out_of_scope"}
+{"q": "松下S5 对比", "type": "out_of_scope"}
+{"q": "索尼A7C 值得买吗", "type": "out_of_scope"}

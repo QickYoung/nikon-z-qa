@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="800" viewBox="0 0 1240 800" role="img" aria-labelledby="title desc">
+  <title id="title">问答系统组件视图</title>
+  <desc id="desc">从浏览者到 FastAPI、编排器、路由、参数通道、文档通道、数据层与外部模型适配的组件依赖。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#667085"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="7" stdDeviation="10" flood-color="#101828" flood-opacity="0.08"/>
+    </filter>
+    <style>
+      .title { font: 700 28px "Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#101828; }
+      .subtitle { font: 400 14px "Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#667085; }
+      .layer { font: 700 13px "Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#475467; letter-spacing:.5px; }
+      .comp { font: 600 14px "Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#101828; }
+      .small { font: 400 11.5px "Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#475467; }
+      .link { stroke:#667085; stroke-width:1.8; fill:none; marker-end:url(#arrow); }
+      .soft { stroke:#98a2b3; stroke-width:1.4; fill:none; stroke-dasharray:5 5; marker-end:url(#arrow); }
+      .group { fill:#ffffff; stroke:#d0d5dd; stroke-width:1.3; }
+    </style>
+  </defs>
+
+  <rect width="1240" height="800" fill="#f8fafc"/>
+  <text x="48" y="54" class="title">组件视图</text>
+  <text x="48" y="80" class="subtitle">箭头表示主要调用或数据依赖，不表示部署进程边界</text>
+
+  <text x="48" y="126" class="layer">01 · 接入与编排</text>
+  <g filter="url(#shadow)">
+    <rect x="170" y="105" width="210" height="72" rx="14" class="group"/>
+  </g>
+  <text x="275" y="134" text-anchor="middle" class="comp">Web UI</text>
+  <text x="275" y="156" text-anchor="middle" class="small">app/static/index.html</text>
+
+  <rect x="475" y="105" width="210" height="72" rx="14" class="group"/>
+  <text x="580" y="134" text-anchor="middle" class="comp">API 路由</text>
+  <text x="580" y="156" text-anchor="middle" class="small">app/api/routes.py</text>
+
+  <rect x="780" y="105" width="270" height="72" rx="14" fill="#f5f3ff" stroke="#d9d6fe"/>
+  <text x="915" y="134" text-anchor="middle" class="comp">编排管道</text>
+  <text x="915" y="156" text-anchor="middle" class="small">orchestrator/pipeline.py</text>
+
+  <text x="48" y="223" class="layer">02 · 决策</text>
+  <rect x="325" y="202" width="230" height="72" rx="14" fill="#eff8ff" stroke="#b2ddff"/>
+  <text x="440" y="231" text-anchor="middle" class="comp">意图路由</text>
+  <text x="440" y="253" text-anchor="middle" class="small">router/intent.py</text>
+
+  <rect x="650" y="202" width="250" height="72" rx="14" fill="#eff8ff" stroke="#b2ddff"/>
+  <text x="775" y="231" text-anchor="middle" class="comp">机型与参数解析</text>
+  <text x="775" y="253" text-anchor="middle" class="small">spec/parser.py</text>
+
+  <text x="48" y="333" class="layer">03 · 业务通道</text>
+  <rect x="120" y="310" width="410" height="162" rx="18" fill="#f0f9ff" stroke="#b9e6fe"/>
+  <text x="325" y="340" text-anchor="middle" class="comp">参数通道 · 零编造</text>
+  <rect x="155" y="365" width="160" height="64" rx="12" class="group"/>
+  <text x="235" y="390" text-anchor="middle" class="comp">规格作答</text>
+  <text x="235" y="411" text-anchor="middle" class="small">spec/answerer.py</text>
+  <rect x="350" y="365" width="145" height="64" rx="12" class="group"/>
+  <text x="422" y="390" text-anchor="middle" class="comp">规格仓储</text>
+  <text x="422" y="411" text-anchor="middle" class="small">spec/repository.py</text>
+
+  <rect x="650" y="310" width="470" height="162" rx="18" fill="#ecfdf3" stroke="#abefc6"/>
+  <text x="885" y="340" text-anchor="middle" class="comp">文档通道 · 检索增强生成</text>
+  <rect x="680" y="365" width="125" height="64" rx="12" class="group"/>
+  <text x="742" y="389" text-anchor="middle" class="comp">BM25</text>
+  <text x="742" y="410" text-anchor="middle" class="small">retrieval/bm25.py</text>
+  <rect x="823" y="365" width="125" height="64" rx="12" class="group"/>
+  <text x="885" y="389" text-anchor="middle" class="comp">Prompt</text>
+  <text x="885" y="410" text-anchor="middle" class="small">rag/prompt.py</text>
+  <rect x="966" y="365" width="125" height="64" rx="12" class="group"/>
+  <text x="1028" y="389" text-anchor="middle" class="comp">生成</text>
+  <text x="1028" y="410" text-anchor="middle" class="small">rag/generator.py</text>
+  <text x="885" y="452" text-anchor="middle" class="small">citation.py · refusal.py → 引用校验 / 拒答门禁</text>
+
+  <text x="48" y="538" class="layer">04 · 基础设施与适配</text>
+  <rect x="120" y="515" width="190" height="72" rx="14" class="group"/>
+  <text x="215" y="544" text-anchor="middle" class="comp">SQLite</text>
+  <text x="215" y="565" text-anchor="middle" class="small">products / params / chunks / audit</text>
+
+  <rect x="338" y="515" width="180" height="72" rx="14" class="group"/>
+  <text x="428" y="544" text-anchor="middle" class="comp">文档存储</text>
+  <text x="428" y="565" text-anchor="middle" class="small">retrieval/store.py</text>
+
+  <rect x="546" y="515" width="180" height="72" rx="14" class="group"/>
+  <text x="636" y="544" text-anchor="middle" class="comp">精确问句缓存</text>
+  <text x="636" y="565" text-anchor="middle" class="small">cache/semantic.py</text>
+
+  <rect x="754" y="515" width="180" height="72" rx="14" class="group"/>
+  <text x="844" y="544" text-anchor="middle" class="comp">追踪与审计</text>
+  <text x="844" y="565" text-anchor="middle" class="small">obs/trace.py</text>
+
+  <rect x="962" y="515" width="190" height="72" rx="14" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="1057" y="544" text-anchor="middle" class="comp">LLM 网关</text>
+  <text x="1057" y="565" text-anchor="middle" class="small">llm/client.py</text>
+
+  <text x="48" y="674" class="layer">05 · 数据生产</text>
+  <rect x="188" y="651" width="260" height="72" rx="14" class="group"/>
+  <text x="318" y="680" text-anchor="middle" class="comp">规格导入</text>
+  <text x="318" y="701" text-anchor="middle" class="small">scripts/seed.py</text>
+
+  <rect x="485" y="651" width="260" height="72" rx="14" class="group"/>
+  <text x="615" y="680" text-anchor="middle" class="comp">文档加载与切块</text>
+  <text x="615" y="701" text-anchor="middle" class="small">scripts/build_index.py</text>
+
+  <rect x="782" y="651" width="260" height="72" rx="14" class="group"/>
+  <text x="912" y="680" text-anchor="middle" class="comp">基准评测</text>
+  <text x="912" y="701" text-anchor="middle" class="small">scripts/eval.py</text>
+
+  <path d="M380 141 H475" class="link"/>
+  <path d="M685 141 H780" class="link"/>
+  <path d="M915 177 V202" class="link"/>
+  <path d="M850 238 H915 V310" class="link"/>
+  <path d="M775 274 C775 292 325 292 325 310" class="link"/>
+  <path d="M915 274 C915 292 885 292 885 310" class="link"/>
+
+  <path d="M422 429 V515" class="link"/>
+  <path d="M742 429 C742 472 428 472 428 515" class="link"/>
+  <path d="M1028 429 V515" class="link"/>
+  <path d="M636 515 C636 492 915 492 915 177" class="soft"/>
+  <path d="M844 515 C844 490 940 490 940 177" class="soft"/>
+
+  <path d="M318 651 V587 H215 V515" class="link"/>
+  <path d="M615 651 V587 H428" class="link"/>
+  <path d="M912 651 C912 631 1030 620 1030 429" class="soft"/>
+
+  <text x="48" y="767" class="subtitle">虚线是缓存、追踪、评测等横切关系；业务主路径由编排层显式控制。</text>
+</svg>

@@ -1,0 +1,306 @@
+# 尼康 Z 系列产品参数库（v1）
+# 数据来源：尼康（中国）官网产品页 / 官方参考指南「技术规格」页
+# 每条记录的 source_url 指向该产品官方规格页；数值均照抄官方原文，未做换算
+# data_gaps 字段列出官方规格页未载明或未直接给出的项目 —— 系统遇到这类字段必须拒答，不得推测
+
+meta:
+  version: "1.0"
+  updated: "2026-12-10"
+  scope: "机身 5 台 + 镜头 5 支"
+  policy: "官方规格未载明的字段一律拒答"
+
+products:
+
+  # ================= 机身 =================
+  - model_id: z50ii
+    name: "尼康 Z50II"
+    aliases: ["Z50II", "Z 50II", "Z50 II", "z50ii", "Z50二代"]
+    category: body
+    mount: "尼康Z卡口"
+    format: "DX"
+    sensor_type: "CMOS"
+    sensor_size: "约23.5×15.7mm"
+    effective_pixels: "约2088万"
+    total_pixels: "约2151万"
+    processor: "EXPEED 7"
+    iso_still: "ISO 100–51200，可扩展至相当于ISO 204800"
+    iso_video: "模式M：ISO 100–25600"
+    af_points: "209个对焦点（单点AF），231个对焦点（自动区域AF）"
+    af_low_light_ev: "−9至+19EV"
+    burst: "高速连拍约5.6幅/秒；高速连拍（延长）约11幅/秒；静音模式约15幅/秒；C15约15幅/秒；C30约30幅/秒"
+    pre_capture: "支持（C15/C30，可保存按下快门前最长约1秒的画面）"
+    shutter: "电子控制纵走式焦平面机械快门；电子前帘快门；电子快门；1/4000–30秒"
+    ibis: "无机身5轴防抖；仅电子减震（电子VR）"
+    video_max: "4K UHD 60p；全高清120p"
+    video_raw: "不支持RAW视频"
+    video_codec: "H.265/HEVC（8位/10位）、H.264/AVC（8位）"
+    evf: "约0.39英寸、约236万画点OLED，放大倍率约1.02倍"
+    lcd: "约3.2英寸、约104万画点、可变角度触摸屏"
+    media: "SD存储卡（兼容UHS-II的SDHC/SDXC），单卡槽"
+    battery: "EN-EL25a"
+    weight: "约550g（含电池和存储卡）；约495g（仅机身）"
+    dimensions: "约127×96.8×66.5mm"
+    operating_temp: "0℃至40℃"
+    built_in_flash: "有（指数约7，ISO 100）"
+    best_for: "入门/轻便旅行、Vlog、日常记录"
+    data_gaps: []
+    source_url: "https://onlinemanual.nikonimglib.com/z50II/zh-cn-prc/15-08.html"
+
+  - model_id: z5ii
+    name: "尼康 Z5II"
+    aliases: ["Z5II", "Z 5II", "Z5 II", "z5ii", "Z5二代"]
+    category: body
+    mount: "尼康Z卡口"
+    format: "FX"
+    sensor_type: "CMOS"
+    sensor_size: "约35.9×23.9mm（全画幅/FX格式）"
+    effective_pixels: "2450万"
+    total_pixels: "2528万"
+    processor: "EXPEED 7"
+    iso_still: "ISO 100–64000，可扩展至相当于ISO 204800"
+    iso_video: "模式M：ISO 100–51200"
+    af_points: "273个对焦点（单点AF），299个对焦点（自动区域AF）"
+    af_low_light_ev: "−10至+19EV"
+    burst: "高速连拍约7.8幅/秒（机械快门）；约9.4幅/秒（电子前帘）；约10幅/秒（静音）；高速连拍（延长）约14幅/秒；C15约15幅/秒；C30约30幅/秒"
+    pre_capture: "支持（C15/C30）"
+    shutter: "机械快门／电子前帘快门／电子快门；1/8000–30秒"
+    ibis: "机身5轴影像传感器位移防抖"
+    video_max: "4K UHD 60p；全高清120p"
+    video_raw: "支持（N-RAW 12位，4032×2268 30p/25p/24p）"
+    video_codec: "N-RAW（12位）、H.265/HEVC（8/10位）、H.264/AVC（8位）"
+    evf: "约0.5英寸、约369万画点OLED，放大倍率约0.8倍"
+    lcd: "约3.2英寸、约210万画点、可变角度触摸屏"
+    media: "双SD卡槽（SDHC/SDXC，兼容UHS-II）"
+    battery: "EN-EL15c"
+    weight: "约700g（含电池和存储卡）；约620g（仅机身）"
+    dimensions: "约134×100.5×72mm"
+    operating_temp: "0℃至40℃"
+    built_in_flash: "无"
+    best_for: "全画幅入门、拍照为主、预算敏感"
+    data_gaps: []
+    source_url: "https://onlinemanual.nikonimglib.com/z5II/zh-cn/specifications_379.html"
+
+  - model_id: z6iii
+    name: "尼康 Z6III"
+    aliases: ["Z6III", "Z 6III", "Z6 III", "z6iii", "Z6三代"]
+    category: body
+    mount: "尼康Z卡口"
+    format: "FX"
+    sensor_type: "部分堆栈式CMOS"
+    sensor_size: "约35.9×23.9mm（全画幅/FX格式）"
+    effective_pixels: "2450万"
+    total_pixels: "2679万"
+    processor: "EXPEED 7"
+    iso_still: "ISO 100–64000，可扩展至相当于ISO 204800"
+    iso_video: "模式M：ISO 100–51200"
+    af_points: "273个对焦点（单点AF），299个对焦点（自动区域AF）"
+    af_low_light_ev: "−10至+19EV"
+    burst: "高速连拍约8.1幅/秒；使用电子快门约16幅/秒；高速连拍（延长）约14幅/秒（电子快门约20幅/秒）；C15约15幅/秒；C30约30幅/秒；C60约60幅/秒；C120约120幅/秒"
+    pre_capture: "支持（C15/C30/C60/C120）"
+    shutter: "机械快门／电子前帘／电子快门；1/8000–30秒，电子快门最高1/16000秒"
+    ibis: "机身5轴影像传感器位移防抖"
+    video_max: "6K（6048×3402）60p RAW；5.4K（5376×3024）60p；4K UHD 120p；全高清240p"
+    video_raw: "支持（N-RAW 12位、Apple ProRes RAW HQ 12位，6048×3402 60p）"
+    video_codec: "N-RAW、ProRes RAW HQ、ProRes 422 HQ、H.265/HEVC、H.264/AVC"
+    evf: "约0.5英寸、约576万画点OLED，最高亮度约4000cd/m²，DCI-P3等效色域"
+    lcd: "约3.2英寸、约210万画点、可变角度触摸屏"
+    media: "CFexpress（B型）／XQD／SD（兼容UHS-II），双卡槽"
+    battery: "EN-EL15c"
+    weight: "约760g（含电池和存储卡）；约670g（仅机身）"
+    dimensions: "约138.5×101.5×74mm"
+    operating_temp: "-10℃至40℃"
+    built_in_flash: "无"
+    best_for: "照片视频双修、6K RAW、弱光与高帧率"
+    data_gaps: []
+    source_url: "https://onlinemanual.nikonimglib.com/z6III/zh-cn/specifications_396.html"
+
+  - model_id: z8
+    name: "尼康 Z8"
+    aliases: ["Z8", "Z 8", "z8"]
+    category: body
+    mount: "尼康Z卡口"
+    format: "FX"
+    sensor_type: "CMOS（堆栈式，官方产品介绍页表述；规格表仅写CMOS）"
+    sensor_size: "约35.9×23.9mm（全画幅/FX格式）"
+    effective_pixels: "4571万"
+    total_pixels: "5237万"
+    processor: "EXPEED 7"
+    iso_still: "ISO 64–25600，可扩展至相当于ISO 32–102400"
+    iso_video: "模式M：ISO 64–25600"
+    af_points: "493个对焦点（单点AF、FX画幅、照片模式）"
+    af_low_light_ev: "−7至+19EV（星光视图时−9至+19EV）"
+    burst: "低速连拍约1–10幅/秒；高速连拍约10–20幅/秒；C15约15幅/秒；C30约30幅/秒；C60约60幅/秒；C120约120幅/秒"
+    pre_capture: "支持（C15/C30/C60/C120）"
+    shutter: "电子快门（带快门音和传感器罩板）；1/32000–30秒"
+    ibis: "机身5轴影像传感器位移防抖"
+    video_max: "8K UHD（7680×4320）30p；4K UHD 120p；全高清120p"
+    video_raw: "支持（N-RAW 12位、ProRes RAW HQ，8256×4644 60p）"
+    video_codec: "N-RAW、ProRes RAW HQ、ProRes 422 HQ、H.265/HEVC、H.264/AVC"
+    evf: "约0.5英寸、约369万画点OLED（Quad VGA），放大倍率约0.8倍"
+    lcd: "约3.2英寸、约210万画点、垂直+水平可翻折触摸屏"
+    media: "CFexpress（B型）／XQD + SD（兼容UHS-II），双卡槽"
+    battery: "EN-EL15c"
+    weight: "约910g（含电池和存储卡）；约820g（仅机身）"
+    dimensions: "约144×118.5×83mm"
+    operating_temp: "-10℃至40℃"
+    built_in_flash: "无"
+    best_for: "高像素+高速度兼顾、8K视频、专业备机"
+    data_gaps: []
+    source_url: "https://onlinemanual.nikonimglib.com/z8/zh-cn/specifications_384.html"
+
+  - model_id: z9
+    name: "尼康 Z9"
+    aliases: ["Z9", "Z 9", "z9"]
+    category: body
+    mount: "尼康Z卡口"
+    format: "FX"
+    sensor_type: "CMOS（堆栈式，官方产品介绍页表述；规格表仅写CMOS）"
+    sensor_size: "约35.9×23.9mm（尼康FX格式）"
+    effective_pixels: "4571万"
+    total_pixels: "5237万"
+    processor: "EXPEED 7"
+    iso_still: "ISO 64–25600，可扩展至相当于ISO 32–102400"
+    iso_video: "模式M：ISO 64–25600"
+    af_points: "493个对焦点（单点AF、FX画幅、照片模式）"
+    af_low_light_ev: "−7至+19EV（星光视图时−9至+19EV）"
+    burst: "低速连拍约1–10幅/秒；高速连拍约10–20幅/秒；C15约15幅/秒；C30约30幅/秒；C60约60幅/秒；C120约120幅/秒"
+    pre_capture: "支持（C15/C30/C60/C120）"
+    shutter: "电子快门（带快门音和传感器护罩）；1/32000–30秒"
+    ibis: "机身5轴影像传感器位移防抖"
+    video_max: "8K UHD 30p；4K UHD 120p；全高清120p"
+    video_raw: "支持（N-RAW 12位、ProRes RAW HQ，8256×4644 60p）"
+    video_codec: "N-RAW、ProRes RAW HQ、ProRes 422 HQ、H.265/HEVC、H.264/AVC"
+    evf: "约0.5英寸、约369万画点OLED（Quad VGA），放大倍率约0.8倍"
+    lcd: "约3.2英寸、约210万画点、垂直+水平可翻折触摸屏"
+    media: "CFexpress（B型）和XQD存储卡，双卡槽（无SD卡槽）"
+    battery: "EN-EL18d"
+    weight: "约1340g（含电池和存储卡）；约1160g（仅机身）"
+    dimensions: "约149×149.5×90.5mm"
+    operating_temp: "-10℃至40℃"
+    built_in_flash: "无"
+    extras: "内置GPS（GLONASS/QZSS）、RJ-45千兆以太网口、10针遥控端子"
+    best_for: "旗舰体育/生态、竖拍一体机身、有线传输"
+    data_gaps: []
+    source_url: "https://onlinemanual.nikonimglib.com/z9/zh-cn/specifications_348.html"
+
+  # ================= 镜头 =================
+  - model_id: z_24_70_f2_8_s
+    name: "尼克尔 Z 24-70mm f/2.8 S"
+    aliases: ["Z 24-70mm f/2.8 S", "24-70/2.8 S", "24-70 f2.8", "z24-70f2.8"]
+    category: lens
+    mount: "尼康Z卡口"
+    format: "FX/35mm"
+    focal_length: "24-70mm"
+    max_aperture: "f/2.8"
+    min_aperture: "f/22"
+    lens_structure: "15组17片（含2枚低色散ED镜片、4枚非球面镜片）"
+    angle_of_view: "FX格式：84°–34°20′；DX格式：61°–22°50′"
+    min_focus_distance: "约0.38m（至焦平面，所有变焦位置）"
+    max_magnification: "约0.22倍"
+    filter_size: "82mm"
+    aperture_blades: "9片（圆形光圈孔）"
+    coating: "纳米结晶涂层、抗反射高清（ARNEO）涂层、氟涂层"
+    vr: "无镜头VR"
+    af_motor: "步进马达（STM），内部对焦（多重对焦方式）"
+    weight: "约805g"
+    dimensions: "全长约126mm（自卡口基准面至镜头前端）"
+    weather_seal: "防尘防水滴（IP5X／IPX2）"
+    best_for: "标准变焦主力、人像与日常、f/2.8恒定光圈"
+    data_gaps: ["最大直径（官方规格页未载明）"]
+    source_url: "https://www.nikon.com.cn/sc_CN/product/nikkor-lenses/z-mount/zoom/normal-zoom/z-24-70mm-f-2-8-s"
+
+  - model_id: z_24_120_f4_s
+    name: "尼克尔 Z 24-120mm f/4 S"
+    aliases: ["Z 24-120mm f/4 S", "24-120/4", "24-120 f4", "z24-120f4"]
+    category: lens
+    mount: "尼康Z卡口"
+    format: "FX/35mm"
+    focal_length: "24-120mm"
+    max_aperture: "f/4"
+    min_aperture: "f/22"
+    lens_structure: "13组16片（含3枚低色散ED镜片、1枚非球面低色散ED镜片、3枚非球面镜片）"
+    angle_of_view: "FX格式：84°–20°20′；DX格式：61°–13°20′"
+    min_focus_distance: "约0.35m（所有变焦位置，自焦平面起）"
+    max_magnification: "约0.39倍"
+    filter_size: "77mm"
+    aperture_blades: "9片（圆形光圈孔）"
+    coating: "纳米结晶涂层、抗反射高清（ARNEO）涂层、氟涂层"
+    af_motor: "内部对焦系统"
+    weight: "约630g"
+    dimensions: "约84mm（最大直径）×118mm（自卡口起）"
+    weather_seal: "防尘防水滴（IP5X／IPX2）"
+    best_for: "一镜走天下、旅行、0.39倍近摄"
+    data_gaps: ["镜头VR：官方规格页未列该项（如需确认请查该页“VR减震”条目）"]
+    source_url: "https://www.nikon.com.cn/sc_CN/product/nikkor-lenses/z-mount/zoom/telephoto-zoom/z-24-120mm-f-4-s"
+
+  - model_id: z_50_f1_8_s
+    name: "尼克尔 Z 50mm f/1.8 S"
+    aliases: ["Z 50mm f/1.8 S", "50/1.8 S", "50 1.8", "z50f1.8"]
+    category: lens
+    mount: "尼康Z卡口"
+    format: "FX/35mm"
+    focal_length: "50mm"
+    max_aperture: "f/1.8"
+    min_aperture: "f/16"
+    lens_structure: "9组12片（含2枚低色散ED镜片、2枚非球面镜片）"
+    angle_of_view: "FX格式：47°；DX格式：31°30′"
+    min_focus_distance: "约0.4m"
+    filter_size: "62mm"
+    aperture_blades: "9片（圆形光圈孔）"
+    coating: "纳米结晶涂层"
+    af_motor: "步进马达（STM），内部对焦"
+    weight: "约415g"
+    dimensions: "约76mm（最大直径）×86.5mm（自卡口起）"
+    weather_seal: "防尘防水滴（IP5X／IPX2）"
+    best_for: "标准定焦、人像半身、轻便挂机"
+    data_gaps: ["最大复制比率（该页未载明）"]
+    source_url: "https://www.nikon.com.cn/sc_CN/product/nikkor-lenses/z-mount/single-focal-lengh/normal/z-50mm-f-1-8-s"
+
+  - model_id: z_85_f1_8_s
+    name: "尼克尔 Z 85mm f/1.8 S"
+    aliases: ["Z 85mm f/1.8 S", "85/1.8 S", "85 1.8", "z85f1.8"]
+    category: lens
+    mount: "尼康Z卡口"
+    format: "FX/35mm"
+    focal_length: "85mm"
+    max_aperture: "f/1.8"
+    min_aperture: "f/16"
+    lens_structure: "8组12片（含2枚低色散ED镜片）"
+    angle_of_view: "FX格式：28°30′；DX格式：18°50′"
+    min_focus_distance: "约0.8m（自焦平面起）"
+    filter_size: "67mm"
+    aperture_blades: "9片（圆形光圈孔）"
+    coating: "纳米结晶涂层"
+    af_motor: "内部对焦"
+    weight: "约470g"
+    dimensions: "约75mm（最大直径）×99mm（自卡口起）"
+    weather_seal: "防尘防水滴（IP5X／IPX2）"
+    best_for: "人像特写、虚化与压缩感"
+    data_gaps: ["最大复制比率（该页未载明）"]
+    source_url: "https://www.nikon.com.cn/sc_CN/product/nikkor-lenses/z-mount/single-focal-lengh/telephoto/z-85mm-f-1-8-s"
+
+  - model_id: z_70_200_f2_8_s
+    name: "尼克尔 Z 70-200mm f/2.8 VR S"
+    aliases: ["Z 70-200mm f/2.8 VR S", "70-200/2.8", "70-200 f2.8", "z70-200f2.8"]
+    category: lens
+    mount: "尼康Z卡口"
+    format: "FX/35mm"
+    focal_length: "70-200mm"
+    max_aperture: "f/2.8"
+    min_aperture: "f/22"
+    lens_structure: "18组21片（含6枚低色散ED镜片、2枚非球面镜片、1枚萤石镜片、1枚蓝光高折射SR镜片）"
+    angle_of_view: "FX格式：34°20′–12°20′；DX格式：22°50′–8°"
+    min_focus_distance: "70mm端约0.5m；85mm约0.63m；105mm约0.68m；135mm约0.8m；200mm约1.0m"
+    max_magnification: "约0.2倍"
+    filter_size: "77mm"
+    aperture_blades: "9片（圆形光圈孔）"
+    coating: "纳米结晶涂层、抗反射高清（ARNEO）涂层、氟涂层"
+    vr: "有，约5.5档（CIPA标准，最大长焦端）"
+    af_motor: "步进马达（STM），内部对焦（多重对焦系统）"
+    weight: "约1440g（含三脚架连接环）；约1360g（不含）"
+    dimensions: "约89mm（最大直径）×220mm（自卡口起）"
+    weather_seal: "防尘防水滴（IP5X／IPX2），镜筒采用镁合金"
+    best_for: "运动/舞台/人像长焦、恒定f/2.8"
+    data_gaps: []
+    source_url: "https://www.nikon.com.cn/sc_CN/product/nikkor-lenses/z-mount/zoom/telephoto-zoom/z-70-200mm-f-2-8-vr-s"
+#（注：内容由AI生成）

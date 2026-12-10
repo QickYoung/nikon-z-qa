@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">尼康 Z 系列智能问答系统上下文图</title>
+  <desc id="desc">用户和内容维护者使用问答系统，系统访问本地数据并可调用 DeepSeek 与火山方舟，事实内容来自尼康官方资料。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#667085"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#101828" flood-opacity="0.10"/>
+    </filter>
+    <style>
+      .title { font: 700 28px "Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#101828; }
+      .subtitle { font: 400 14px "Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#667085; }
+      .person { font: 600 16px "Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#101828; }
+      .small { font: 400 13px "Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#475467; }
+      .system { font: 700 18px "Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#101828; }
+      .box { fill:#ffffff; stroke:#d0d5dd; stroke-width:1.5; }
+      .link { stroke:#667085; stroke-width:2; fill:none; marker-end:url(#arrow); }
+      .dash { stroke:#667085; stroke-width:1.8; fill:none; stroke-dasharray:7 6; marker-end:url(#arrow); }
+      .tag { font: 600 12px "Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#344054; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="720" fill="#f8fafc"/>
+  <text x="56" y="62" class="title">系统上下文</text>
+  <text x="56" y="89" class="subtitle">规则驱动的双通道问答服务与外部依赖边界</text>
+
+  <g filter="url(#shadow)">
+    <rect x="430" y="135" width="350" height="455" rx="24" class="box"/>
+  </g>
+  <text x="605" y="172" text-anchor="middle" class="system">尼康 Z 系列智能问答系统</text>
+  <text x="605" y="195" text-anchor="middle" class="small">模块化单体 · 单进程运行</text>
+
+  <rect x="474" y="229" width="262" height="88" rx="14" fill="#eff8ff" stroke="#b2ddff"/>
+  <text x="605" y="260" text-anchor="middle" class="person">Web 问答界面</text>
+  <text x="605" y="284" text-anchor="middle" class="small">提问、路由、引用与降级提示</text>
+
+  <rect x="474" y="343" width="262" height="88" rx="14" fill="#f5f3ff" stroke="#d9d6fe"/>
+  <text x="605" y="374" text-anchor="middle" class="person">FastAPI 问答服务</text>
+  <text x="605" y="398" text-anchor="middle" class="small">路由、检索、生成、合并与审计</text>
+
+  <rect x="474" y="457" width="262" height="88" rx="14" fill="#ecfdf3" stroke="#abefc6"/>
+  <text x="605" y="488" text-anchor="middle" class="person">本地事实与知识库</text>
+  <text x="605" y="512" text-anchor="middle" class="small">SQLite · YAML · Markdown · BM25</text>
+
+  <rect x="62" y="205" width="200" height="92" rx="16" class="box"/>
+  <circle cx="103" cy="243" r="17" fill="#dbeafe"/>
+  <path d="M103 234a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm-12 28c2-7 8-10 12-10s10 3 12 10" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <text x="132" y="241" class="person">提问用户</text>
+  <text x="132" y="266" class="small">尼康 Z 系列问题</text>
+
+  <rect x="62" y="430" width="200" height="92" rx="16" class="box"/>
+  <circle cx="103" cy="468" r="17" fill="#fef3c7"/>
+  <path d="M96 461h14v14H96zM99 461v-5h8v5M99 468h8" fill="none" stroke="#d97706" stroke-width="2"/>
+  <text x="132" y="466" class="person">内容维护者</text>
+  <text x="132" y="491" class="small">资料、规格、评测集</text>
+
+  <rect x="908" y="130" width="222" height="92" rx="16" class="box"/>
+  <circle cx="949" cy="164" r="16" fill="#fee4e2"/>
+  <path d="M940 164h18M949 155v18" stroke="#d92d20" stroke-width="2.2"/>
+  <text x="977" y="160" class="person">DeepSeek</text>
+  <text x="977" y="184" class="small">文档生成主通道</text>
+
+  <rect x="908" y="268" width="222" height="92" rx="16" class="box"/>
+  <circle cx="949" cy="302" r="16" fill="#e0f2fe"/>
+  <path d="M941 302h16M949 294v16" stroke="#0284c7" stroke-width="2.2"/>
+  <text x="977" y="298" class="person">豆包 / 火山方舟</text>
+  <text x="977" y="322" class="small">OpenAI 兼容服务</text>
+
+  <rect x="908" y="406" width="222" height="108" rx="16" class="box"/>
+  <circle cx="949" cy="443" r="16" fill="#f2f4f7"/>
+  <path d="M939 437h20v13h-20zM942 433v20M946 443h6" fill="none" stroke="#475467" stroke-width="2"/>
+  <text x="977" y="439" class="person">尼康官方资料</text>
+  <text x="977" y="463" class="small">规格页与专题说明</text>
+  <text x="977" y="485" class="small">事实源与来源 URL</text>
+
+  <path d="M262 250 C330 250 365 274 474 274" class="link"/>
+  <text x="341" y="243" class="tag">HTTPS / 浏览器</text>
+
+  <path d="M262 476 C330 476 365 501 474 501" class="link"/>
+  <text x="309" y="468" class="tag">维护与导入</text>
+
+  <path d="M736 387 C805 387 836 177 908 177" class="link"/>
+  <text x="797" y="300" class="tag">可选调用</text>
+
+  <path d="M736 389 C818 389 835 314 908 314" class="link"/>
+  <text x="793" y="340" class="tag">可选适配</text>
+
+  <path d="M908 461 C836 461 790 493 736 493" class="dash"/>
+  <text x="718" y="575" class="tag">内容经人工整理后进入本地库</text>
+
+  <text x="56" y="666" class="subtitle">实线表示运行时调用；虚线表示离线或受控的数据维护关系。</text>
+</svg>

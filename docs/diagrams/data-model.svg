@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="760" viewBox="0 0 1220 760" role="img" aria-labelledby="title desc">
+  <title id="title">尼康 Z 系列问答系统数据模型</title>
+  <desc id="desc">展示产品与参数、文档与块、请求审计表，以及 YAML 和 Markdown 数据进入 SQLite 并供检索和作答使用的流程。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#667085"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="7" stdDeviation="10" flood-color="#101828" flood-opacity="0.08"/>
+    </filter>
+    <style>
+      .title { font: 700 28px "Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#101828; }
+      .subtitle { font: 400 14px "Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#667085; }
+      .table { font: 700 14px "Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#101828; }
+      .field { font: 400 12px "Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#475467; }
+      .key { font: 600 12px "Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#175cd3; }
+      .link { stroke:#667085; stroke-width:1.8; fill:none; marker-end:url(#arrow); }
+      .flow { stroke:#667085; stroke-width:1.7; fill:none; stroke-dasharray:6 5; marker-end:url(#arrow); }
+      .box { fill:#ffffff; stroke:#d0d5dd; stroke-width:1.3; }
+    </style>
+  </defs>
+  <rect width="1220" height="760" fill="#f8fafc"/>
+  <text x="46" y="52" class="title">数据模型与数据流</text>
+  <text x="46" y="78" class="subtitle">结构化规格与专题文档进入 SQLite，在线请求读取数据并写审计</text>
+
+  <rect x="52" y="114" width="222" height="86" rx="14" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="163" y="143" text-anchor="middle" class="table">products.yaml</text>
+  <text x="163" y="166" text-anchor="middle" class="field">官方规格 · 别名 · 来源</text>
+  <text x="163" y="186" text-anchor="middle" class="field">scripts/seed.py</text>
+
+  <rect x="315" y="114" width="222" height="86" rx="14" fill="#ecfdf3" stroke="#abefc6"/>
+  <text x="426" y="143" text-anchor="middle" class="table">docs/*.md</text>
+  <text x="426" y="166" text-anchor="middle" class="field">Front matter + 正文</text>
+  <text x="426" y="186" text-anchor="middle" class="field">scripts/build_index.py</text>
+
+  <rect x="578" y="114" width="190" height="86" rx="14" fill="#eff8ff" stroke="#b2ddff"/>
+  <text x="673" y="143" text-anchor="middle" class="table">golden.jsonl</text>
+  <text x="673" y="166" text-anchor="middle" class="field">40 题回归样本</text>
+  <text x="673" y="186" text-anchor="middle" class="field">scripts/eval.py</text>
+
+  <g filter="url(#shadow)">
+    <rect x="52" y="260" width="282" height="170" rx="15" class="box"/>
+  </g>
+  <text x="193" y="288" text-anchor="middle" class="table">products</text>
+  <text x="76" y="315" class="key">PK model_id</text>
+  <text x="76" y="338" class="field">name · category · mount · format</text>
+  <text x="76" y="361" class="field">aliases · best_for · source_url</text>
+  <text x="76" y="384" class="field">data_gaps</text>
+  <text x="76" y="409" class="field">产品身份与官方来源</text>
+
+  <g filter="url(#shadow)">
+    <rect x="384" y="260" width="282" height="170" rx="15" class="box"/>
+  </g>
+  <text x="525" y="288" text-anchor="middle" class="table">product_params</text>
+  <text x="408" y="315" class="key">PK/FK model_id</text>
+  <text x="408" y="338" class="key">PK key</text>
+  <text x="408" y="361" class="field">value</text>
+  <text x="408" y="386" class="field">一个产品对应多条键值参数</text>
+  <text x="408" y="409" class="field">参数通道唯一事实来源</text>
+
+  <g filter="url(#shadow)">
+    <rect x="716" y="260" width="282" height="170" rx="15" class="box"/>
+  </g>
+  <text x="857" y="288" text-anchor="middle" class="table">documents</text>
+  <text x="740" y="315" class="key">PK doc_id</text>
+  <text x="740" y="338" class="field">title · model · topic</text>
+  <text x="740" y="361" class="field">source · path</text>
+  <text x="740" y="386" class="field">文档级元数据</text>
+  <text x="740" y="409" class="field">支持机型和主题过滤</text>
+
+  <g filter="url(#shadow)">
+    <rect x="716" y="490" width="282" height="180" rx="15" class="box"/>
+  </g>
+  <text x="857" y="518" text-anchor="middle" class="table">chunks</text>
+  <text x="740" y="545" class="key">PK chunk_id</text>
+  <text x="740" y="568" class="key">FK doc_id</text>
+  <text x="740" y="591" class="field">model · topic · source · ord</text>
+  <text x="740" y="614" class="field">text</text>
+  <text x="740" y="639" class="field">检索与引用片段的原子单位</text>
+
+  <g filter="url(#shadow)">
+    <rect x="112" y="490" width="282" height="180" rx="15" class="box"/>
+  </g>
+  <text x="253" y="518" text-anchor="middle" class="table">audit</text>
+  <text x="136" y="545" class="key">PK trace_id</text>
+  <text x="136" y="568" class="field">ts · query · route</text>
+  <text x="136" y="591" class="field">channels · refused · degraded</text>
+  <text x="136" y="616" class="field">请求级质量状态审计</text>
+  <text x="136" y="639" class="field">不保存引用正文</text>
+
+  <rect x="1030" y="260" width="142" height="170" rx="15" fill="#f5f3ff" stroke="#d9d6fe"/>
+  <text x="1101" y="288" text-anchor="middle" class="table">运行时使用</text>
+  <text x="1050" y="316" class="field">参数通道</text>
+  <text x="1050" y="340" class="field">→ SQLite</text>
+  <text x="1050" y="370" class="field">文档通道</text>
+  <text x="1050" y="394" class="field">→ chunks → BM25</text>
+  <text x="1050" y="420" class="field">每条请求 → audit</text>
+
+  <path d="M163 200 V260" class="flow"/>
+  <path d="M426 200 C426 222 525 222 525 260" class="flow"/>
+  <path d="M673 200 C673 230 1101 234 1101 260" class="flow"/>
+  <path d="M334 345 H384" class="link"/>
+  <text x="338" y="336" class="field">1 : N</text>
+  <path d="M857 430 V490" class="link"/>
+  <text x="868" y="466" class="field">1 : N</text>
+  <path d="M998 345 C1012 345 1014 345 1030 345" class="flow"/>
+  <path d="M998 580 C1012 580 1014 388 1030 388" class="flow"/>
+  <path d="M394 580 C396 580 398 580 394 580" class="flow"/>
+
+  <path d="M253 490 C253 470 253 457 253 435" class="flow"/>
+
+  <text x="46" y="720" class="subtitle">实线表示主外键关系；虚线和箭头表示数据装载、检索读取与审计写入。audit 与业务表逻辑独立，以 trace_id 关联请求。</text>
+</svg>

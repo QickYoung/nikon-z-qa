@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">尼康 Z 系列问答系统部署视图</title>
+  <desc id="desc">浏览器访问单机 FastAPI 进程，进程内包含业务模块、BM25 和缓存，并访问本地 SQLite、文档与外部模型。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#667085"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="7" stdDeviation="10" flood-color="#101828" flood-opacity="0.09"/>
+    </filter>
+    <style>
+      .title { font: 700 28px "Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#101828; }
+      .subtitle { font: 400 14px "Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#667085; }
+      .node { font: 600 15px "Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#101828; }
+      .small { font: 400 12.5px "Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#475467; }
+      .zone { font: 700 13px "Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#475467; letter-spacing:.5px; }
+      .link { stroke:#667085; stroke-width:2; fill:none; marker-end:url(#arrow); }
+      .dash { stroke:#667085; stroke-width:1.7; fill:none; stroke-dasharray:6 5; marker-end:url(#arrow); }
+      .box { fill:#ffffff; stroke:#d0d5dd; stroke-width:1.4; }
+    </style>
+  </defs>
+  <rect width="1200" height="720" fill="#f8fafc"/>
+  <text x="48" y="52" class="title">部署视图</text>
+  <text x="48" y="78" class="subtitle">当前为单主机、单 Uvicorn 进程、单 SQLite 文件的原型部署</text>
+
+  <rect x="46" y="134" width="200" height="110" rx="16" class="box"/>
+  <text x="146" y="168" text-anchor="middle" class="node">用户浏览器</text>
+  <text x="146" y="193" text-anchor="middle" class="small">Web UI · /chat</text>
+  <text x="146" y="216" text-anchor="middle" class="small">HTTP / JSON</text>
+
+  <g filter="url(#shadow)">
+    <rect x="310" y="112" width="620" height="520" rx="24" fill="#ffffff" stroke="#b2ddff" stroke-width="1.6"/>
+  </g>
+  <text x="620" y="143" text-anchor="middle" class="zone">SINGLE HOST · UVICORN PROCESS</text>
+
+  <rect x="352" y="174" width="536" height="132" rx="18" fill="#f5f3ff" stroke="#d9d6fe"/>
+  <text x="620" y="202" text-anchor="middle" class="node">FastAPI 应用容器</text>
+  <rect x="378" y="222" width="145" height="58" rx="12" class="box"/>
+  <text x="450" y="247" text-anchor="middle" class="small">API / 编排</text>
+  <text x="450" y="267" text-anchor="middle" class="small">四分类路由</text>
+  <rect x="548" y="222" width="145" height="58" rx="12" class="box"/>
+  <text x="620" y="247" text-anchor="middle" class="small">参数 / 文档通道</text>
+  <text x="620" y="267" text-anchor="middle" class="small">引用 / 拒答</text>
+  <rect x="718" y="222" width="145" height="58" rx="12" class="box"/>
+  <text x="790" y="247" text-anchor="middle" class="small">追踪与审计</text>
+  <text x="790" y="267" text-anchor="middle" class="small">Answer 契约</text>
+
+  <rect x="352" y="342" width="250" height="98" rx="16" fill="#ecfdf3" stroke="#abefc6"/>
+  <text x="477" y="371" text-anchor="middle" class="node">内存组件</text>
+  <text x="477" y="397" text-anchor="middle" class="small">BM25 索引</text>
+  <text x="477" y="418" text-anchor="middle" class="small">精确问句缓存</text>
+
+  <rect x="638" y="342" width="250" height="98" rx="16" fill="#eff8ff" stroke="#b2ddff"/>
+  <text x="763" y="371" text-anchor="middle" class="node">启动入口</text>
+  <text x="763" y="397" text-anchor="middle" class="small">scripts/run_server.py</text>
+  <text x="763" y="418" text-anchor="middle" class="small">加载当前 .env → Uvicorn</text>
+
+  <rect x="352" y="478" width="250" height="112" rx="16" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="477" y="507" text-anchor="middle" class="node">本地数据</text>
+  <text x="477" y="533" text-anchor="middle" class="small">data/db/app.db</text>
+  <text x="477" y="554" text-anchor="middle" class="small">SQLite：产品 / 参数 / 块 / 审计</text>
+  <text x="477" y="575" text-anchor="middle" class="small">单文件持久化</text>
+
+  <rect x="638" y="478" width="250" height="112" rx="16" fill="#f2f4f7" stroke="#d0d5dd"/>
+  <text x="763" y="507" text-anchor="middle" class="node">本地文件</text>
+  <text x="763" y="533" text-anchor="middle" class="small">data/specs/products.yaml</text>
+  <text x="763" y="554" text-anchor="middle" class="small">data/docs/*.md</text>
+  <text x="763" y="575" text-anchor="middle" class="small">data/eval/golden.jsonl</text>
+
+  <rect x="984" y="276" width="168" height="104" rx="16" class="box"/>
+  <text x="1068" y="308" text-anchor="middle" class="node">DeepSeek</text>
+  <text x="1068" y="333" text-anchor="middle" class="small">在线文档生成</text>
+  <text x="1068" y="354" text-anchor="middle" class="small">OpenAI 兼容 API</text>
+
+  <rect x="984" y="438" width="168" height="104" rx="16" class="box"/>
+  <text x="1068" y="470" text-anchor="middle" class="node">豆包 / Ark</text>
+  <text x="1068" y="495" text-anchor="middle" class="small">可选模型适配</text>
+  <text x="1068" y="516" text-anchor="middle" class="small">当前主链路可不依赖</text>
+
+  <path d="M246 188 C280 188 282 226 352 226" class="link"/>
+  <text x="266" y="176" class="small">HTTP</text>
+  <path d="M620 306 V342" class="link"/>
+  <path d="M620 306 C585 326 520 326 488 342" class="dash"/>
+  <path d="M763 440 V478" class="dash"/>
+  <path d="M477 440 V478" class="link"/>
+  <path d="M888 228 C940 228 948 318 984 318" class="link"/>
+  <text x="902" y="254" class="small">HTTPS</text>
+  <path d="M888 252 C954 252 962 468 984 480" class="dash"/>
+
+  <text x="48" y="676" class="subtitle">实线为运行时请求；虚线为启动加载、数据读取或可选适配。缓存与索引随进程销毁，SQLite 文件持久化。</text>
+</svg>
